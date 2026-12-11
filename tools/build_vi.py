@@ -125,13 +125,13 @@ for source in files:
     nav=soup.select_one('#navigation')
     if nav:
         for a in nav.select('a[href*="#qualifications"]'):a['href']='qualifications.html'
+    add_resources(soup,'../')
     footer=soup.find('footer')
-    entry=BeautifulSoup(f'<div class="edition-entry edition-return"><span>Việt Nam · Tiếng Việt</span><a data-edition-return href="../{source.name}" lang="zh-CN">简体中文 ↗</a><a data-edition-return href="../en/{source.name}" lang="en">English ↗</a></div>','html.parser')
+    entry=BeautifulSoup(f'<div class="edition-entry edition-return"><a data-edition-return href="../{source.name}" lang="zh-CN">返回中文版 <span aria-hidden="true">↗</span><small lang="vi">Quay lại bản tiếng Trung</small></a></div>','html.parser')
     if footer:(footer.select_one('.footer-bottom,.footer_bottom') or footer).append(entry)
     for a in soup.select('a[href^="downloads/"]'):a['href']='../vi-downloads/'+a['href'].split('/')[-1]
     # The preview's public contact number is shared; keep the country code for overseas visitors.
     for tag in soup.select('script[src*="site_config.js"]'):tag['src']='../vi-config.js'
-    add_resources(soup,'../')
     (ROOT/'vi'/source.name).write_text(str(soup),encoding='utf-8')
 
 for lang,folder in [('zh',ROOT),('en',ROOT/'en')]:
