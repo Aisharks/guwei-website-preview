@@ -113,10 +113,8 @@ for source in files:
         if 'bilingual.js' in script['src']:script.decompose()
     for style in soup.select('style'):
         if style.string:style.string=style.string.replace('[lang="en"]','[lang="vi"]')
-    switch=soup.select_one('.language-switch')
-    if switch:
-        new=BeautifulSoup(f'<details class="edition-language"><summary aria-label="Chọn ngôn ngữ">Tiếng Việt <span aria-hidden="true">⌄</span></summary><div><span lang="vi">Phiên bản tiếng Việt</span><a data-edition-return href="../{source.name}" lang="zh-CN">简体中文</a><a data-edition-return href="../en/{source.name}" lang="en">English</a></div></details>','html.parser')
-        switch.replace_with(new)
+    for switch in soup.select('.language-switch,.edition-language'):
+        switch.decompose()
     brand=soup.select_one('header .brand small')
     if brand:brand.string='ENVIRONMENTAL · VIỆT NAM'
     nav=soup.select_one('#navigation')
