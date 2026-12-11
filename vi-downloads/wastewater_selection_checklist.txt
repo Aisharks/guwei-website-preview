@@ -1,0 +1,42 @@
+GUWEI | Phiếu chuẩn bị thông tin lựa chọn thiết bị xử lý nước thải
+Phiên bản tiếng Việt để xem xét
+
+Mục đích: Chuẩn bị cho buổi trao đổi kỹ thuật đầu tiên. Đây không phải bảng thông số thiết bị, báo giá hay kết luận thiết kế.
+Chỉ điền thông tin đã biết. Ghi “Cần bổ sung” cho các mục còn thiếu; không ước đoán số liệu chưa xác định.
+Tệp được điền trên máy của bạn và không tự động gửi đi. Hãy chuyển thông tin qua kênh liên hệ đã thống nhất.
+
+1. TỔNG QUAN DỰ ÁN
+Địa điểm:
+Giai đoạn (đánh giá / thiết kế / mua sắm / cải tạo / khác):
+Nguồn nước thải và hoạt động sản xuất hoặc sử dụng:
+Công trình mới hay cải tạo; mô tả hệ thống hiện có:
+
+2. LƯU LƯỢNG VÀ THỜI GIAN
+Lưu lượng trung bình ngày (m³/d) và cơ sở thống kê:
+Lưu lượng cực đại hoặc thời gian xả tập trung:
+Thời gian xả mỗi ngày và biến động theo mùa:
+Hồ sơ sử dụng nước, xả thải hoặc sản xuất hiện có:
+
+3. CHẤT LƯỢNG NƯỚC VÀ MỤC TIÊU XỬ LÝ
+Tên báo cáo phân tích, ngày, vị trí lấy mẫu và trạng thái sản xuất:
+Các chỉ tiêu đã biết và đơn vị (COD, BOD₅, SS, nitơ amoni, v.v.):
+Dầu, chất rắn hoặc thành phần cần lưu ý:
+Nơi tiếp nhận nước sau xử lý hoặc mục đích tái sử dụng:
+Chỉ tiêu mục tiêu, yêu cầu đấu nối và tài liệu dự án đã xác nhận:
+Những vấn đề còn cần kiểm tra:
+
+4. CÔNG TRÌNH VÀ VẬN HÀNH
+Kích thước mặt bằng có thể sử dụng và bản vẽ bố trí:
+Cao độ đường ống, điểm đấu nối và nguồn điện:
+Không gian vận chuyển, cẩu lắp và bảo dưỡng:
+Nhân sự vận hành và điều kiện bảo trì:
+Yêu cầu kết nối hệ thống điều khiển hoặc giám sát hiện có:
+Thời gian có thể dừng máy và các hạn chế thi công khác:
+
+5. PHẠM VI CUNG CẤP VÀ BÀN GIAO
+Phạm vi cần trao đổi (thiết bị / lắp đặt, chạy thử / thi công phụ trợ / điều khiển / khác):
+Tiến độ mong muốn và bản vẽ cần phối hợp:
+Đề nghị nhà cung cấp làm rõ: model và điều kiện áp dụng, cấu hình, kích thước, vật liệu, công suất và cơ sở vận hành, đấu nối, hồ sơ bàn giao, phân công lắp đặt và chạy thử, các hạng mục ngoài báo giá.
+
+Tài liệu kèm theo: báo cáo phân tích, ảnh hiện trường, bản vẽ mặt bằng, hồ sơ dùng nước và xả thải, yêu cầu xử lý đã xác nhận.
+Lưu ý: thông tin chưa biết cần được bổ sung bằng xét nghiệm hoặc kiểm tra kỹ thuật. Không thể quyết định thiết bị cuối cùng chỉ dựa vào lưu lượng trung bình hoặc hình ảnh sản phẩm.

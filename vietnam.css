@@ -1,0 +1,55 @@
+@import url("vi-typography.css?v=1");
+.edition-entry{display:flex;align-items:center;gap:18px;margin-left:auto;flex-shrink:0}
+.edition-entry>a{display:block;text-decoration:none;line-height:1.5;color:inherit;transition:color .2s}
+.edition-entry>a:hover{color:#64c997}
+.edition-entry a small{display:block;font-size:10px;letter-spacing:.06em;opacity:.65;margin-top:3px;font-weight:400}
+.edition-entry a:focus-visible,.edition-language a:focus-visible{outline:2px solid #26a26a;outline-offset:5px}
+.footer_bottom .edition-entry{padding:12px 0}.footer-bottom{flex-wrap:wrap}
+.edition-modal-open{overflow:hidden}
+.edition-dialog{position:fixed;inset:0;margin:auto;width:min(540px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:44px;border:1px solid #dce7e0;border-radius:20px;color:#183a2b;background:#fff;box-shadow:0 24px 100px #001e2440;font-family:inherit}
+.edition-dialog::backdrop{background:#081f2acc;backdrop-filter:blur(5px)}
+.edition-close{position:absolute;right:14px;top:12px;display:grid;place-items:center;width:36px;height:36px;border:0;background:transparent;border-radius:50%;font-size:27px;color:#64776d;cursor:pointer}
+.edition-close:hover{background:#eff5f1}
+.edition-dialog .edition-eyebrow{font-size:11px;letter-spacing:.18em;font-weight:700;color:#188451;margin:0 0 20px}
+.edition-dialog h2{font-size:27px;line-height:1.35;letter-spacing:-.02em;margin:0 0 16px}
+.edition-dialog #edition-description{font-size:15px;line-height:1.9;color:#53675c;margin:0}
+.edition-native{margin:20px 0 30px;padding-top:18px;border-top:1px solid #e5ede8;font-size:13px;color:#728078;line-height:1.7}
+.edition-actions{display:flex;gap:12px;align-items:stretch}
+.edition-actions button,.edition-actions a{flex:1;padding:14px 12px;border-radius:8px;text-align:center;font:600 13px/1.5 inherit;font-family:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+.edition-actions .edition-cancel{background:#fff;color:#496154;border:1px solid #d7e3dc}
+.edition-actions .edition-confirm{background:#188451;color:#fff;border:1px solid #188451;display:flex;align-items:center;justify-content:center;gap:12px}
+.edition-actions .edition-confirm:hover{background:#116a40}.edition-actions .edition-cancel:hover{background:#f4f8f5}
+.edition-dialog :focus-visible{outline:3px solid #68ae8b;outline-offset:3px}
+.edition-language{position:relative;flex:0 0 auto;margin-left:8px;font-size:12px;color:inherit}
+.edition-language summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid currentColor;border-radius:30px;white-space:nowrap}
+.edition-language summary::-webkit-details-marker{display:none}
+.edition-language>div{position:absolute;right:0;top:calc(100% + 12px);z-index:100;width:205px;padding:12px;background:white;color:#173c2c;border:1px solid #e1eae4;border-radius:12px;box-shadow:0 12px 32px #102b2820}
+.edition-language>div span{display:block;padding:4px 8px 10px;font-size:11px;color:#7b8981}
+.edition-language a{display:block;padding:10px;border-radius:6px;text-decoration:none}.edition-language a:hover{background:#eff6f1}
+html[lang=vi]{font-family:Arial,"Segoe UI",sans-serif}html[lang=vi] body{font-family:inherit;line-height:1.75}
+html[lang=vi] .brand small{font-size:8px!important;letter-spacing:.06em!important}
+html[lang=vi] header #navigation{gap:15px}html[lang=vi] header #navigation a{font-size:12px;white-space:nowrap}
+html[lang=vi] :is(h1,h2,h3){line-height:1.3;letter-spacing:-.02em}
+html[lang=vi] .hero h1{line-height:1.2;font-size:clamp(38px,4.5vw,66px)}
+html[lang=vi] .hero-services>span{white-space:normal}
+html[lang=vi] .about-brand-title{font-size:clamp(26px,3vw,42px);line-height:1.4}
+html[lang=vi] .edition-return{flex-wrap:wrap;font-size:12px}
+html[lang=vi] .edition-return>span{font-size:11px;opacity:.65}
+@media(max-width:1100px) and (min-width:761px){html[lang=vi] header .header-inner{flex-wrap:wrap}html[lang=vi] header #navigation{gap:10px}html[lang=vi] header #navigation a{font-size:11px}}
+@media(max-width:900px){html[lang=vi] .header_inner .edition-language{order:2;margin-left:0}html[lang=vi] .header_inner #navigation a{white-space:normal}}
+@media(max-width:760px){
+ .edition-entry{margin-left:0;flex-wrap:wrap;width:100%;padding-top:12px;border-top:1px solid #7c918633}
+ .edition-dialog{inset:auto 0 0;width:100%;max-width:none;max-height:90dvh;border-radius:20px 20px 0 0;padding:36px 24px max(28px,env(safe-area-inset-bottom))}
+ .edition-dialog h2{font-size:23px}.edition-dialog #edition-description{font-size:14px}.edition-native{margin-bottom:24px}
+ .edition-actions{flex-direction:column-reverse}.edition-actions button,.edition-actions a{padding:15px}
+ html[lang=vi] .header-inner .edition-language{order:2;margin-left:0}
+ .edition-language summary{padding:8px;font-size:11px;gap:5px}
+ html[lang=vi] header .brand strong{font-size:19px}html[lang=vi] header .brand small{font-size:6px!important}
+ html[lang=vi] header .brand-mark{width:30px}html[lang=vi] header .brand_with_logo{grid-template-columns:30px auto}
+ html[lang=vi] header .brand_with_logo .brand_logo{width:30px}
+ html[lang=vi] .hero h1{font-size:clamp(31px,8.3vw,45px);line-height:1.25}
+ html[lang=vi] .hero-actions{flex-wrap:wrap}html[lang=vi] .hero-actions .button{font-size:13px}
+ html[lang=vi] .hero-services{font-size:11px}html[lang=vi] .hero-services>span{padding-inline:7px}
+ html[lang=vi] header #navigation a{font-size:14px;white-space:normal}
+ html[lang=vi] .home-contact-phones .phone-number{font-size:26px}
+}
