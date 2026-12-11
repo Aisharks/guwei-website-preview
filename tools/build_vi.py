@@ -78,27 +78,25 @@ def tr(text):
     return text[:len(text)-len(text.lstrip())]+value+text[len(text.rstrip()):]
 
 def add_resources(soup,prefix):
-    for el in soup.select('[data-vietnam-resource],.edition-entry,.edition-dialog'):el.decompose()
-    link=soup.new_tag('link',rel='stylesheet',href=prefix+'vietnam.css?v=1');link['data-vietnam-resource']='';soup.head.append(link)
-    script=soup.new_tag('script',src=prefix+'vietnam.js?v=1',defer='');script['data-vietnam-resource']='';soup.head.append(script)
+    for el in soup.select('[data-vietnam-resource],.edition-entry,.edition-dialog,.edition-nav'):el.decompose()
+    link=soup.new_tag('link',rel='stylesheet',href=prefix+'vietnam.css?v=2');link['data-vietnam-resource']='';soup.head.append(link)
+    script=soup.new_tag('script',src=prefix+'vietnam.js?v=2',defer='');script['data-vietnam-resource']='';soup.head.append(script)
 
 def add_entry(soup,slug,lang):
-    footer=soup.find('footer')
-    if not footer:return # Compatibility redirect page, no navigation surface.
-    entry=soup.new_tag('div',attrs={'class':'edition-entry'})
-    a=soup.new_tag('a',href=('vi/' if lang=='zh' else '../vi/')+slug,attrs={'data-vietnam-entry':'','aria-haspopup':'dialog'})
-    a.append('越南专版 ' if lang=='zh' else 'Vietnam Edition ')
+    nav=soup.select_one('#navigation')
+    if not nav:return # Compatibility redirect page, no navigation surface.
+    a=soup.new_tag('a',href=('vi/' if lang=='zh' else '../vi/')+slug,attrs={'class':'edition-nav','data-vietnam-entry':'','aria-haspopup':'dialog'})
+    a.append('越南专区 ' if lang=='zh' else 'Vietnam Edition ')
     arrow=soup.new_tag('span',attrs={'aria-hidden':'true'});arrow.string='↗';a.append(arrow)
-    small=soup.new_tag('small',lang='vi');small.string='Việt Nam · Tiếng Việt';a.append(small)
-    entry.append(a)
-    target=footer.select_one('.footer-bottom,.footer_bottom') or footer
-    target.append(entry)
+    contacts=[el for el in nav.select('a[href]') if el.get_text(strip=True) in ['联系我们','联系固威','Contact']]
+    if contacts:contacts[-1].insert_after(a)
+    else:nav.append(a)
 
 files=sorted((ROOT/'en').glob('*.html'))
 (ROOT/'vi').mkdir(exist_ok=True)
 for source in files:
     soup=BeautifulSoup(source.read_text(encoding='utf-8'),'html.parser')
-    for el in soup.select('[data-vietnam-resource],.edition-entry,.edition-dialog'):el.decompose()
+    for el in soup.select('[data-vietnam-resource],.edition-entry,.edition-dialog,.edition-nav'):el.decompose()
     for node in list(soup.find_all(string=True)):
         if not isinstance(node,(Comment,Doctype)) and node.parent.name not in ['script','style']:node.replace_with(tr(str(node)))
     for el in soup.find_all(True):
@@ -126,9 +124,13 @@ for source in files:
     if nav:
         for a in nav.select('a[href*="#qualifications"]'):a['href']='qualifications.html'
     add_resources(soup,'../')
-    footer=soup.find('footer')
-    entry=BeautifulSoup(f'<div class="edition-entry edition-return"><a data-edition-return href="../{source.name}" lang="zh-CN">返回中文版 <span aria-hidden="true">↗</span><small lang="vi">Quay lại bản tiếng Trung</small></a></div>','html.parser')
-    if footer:(footer.select_one('.footer-bottom,.footer_bottom') or footer).append(entry)
+    if nav:
+        back=soup.new_tag('a',href='../'+source.name,lang='zh-CN',attrs={'class':'edition-nav','data-edition-return':'','title':'Quay lại bản tiếng Trung'})
+        back.append('返回中文 ')
+        arrow=soup.new_tag('span',attrs={'aria-hidden':'true'});arrow.string='↗';back.append(arrow)
+        contacts=[el for el in nav.select('a[href]') if el.get_text(strip=True)=='Liên hệ']
+        if contacts:contacts[-1].insert_after(back)
+        else:nav.append(back)
     for a in soup.select('a[href^="downloads/"]'):a['href']='../vi-downloads/'+a['href'].split('/')[-1]
     # The preview's public contact number is shared; keep the country code for overseas visitors.
     for tag in soup.select('script[src*="site_config.js"]'):tag['src']='../vi-config.js'

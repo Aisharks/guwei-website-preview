@@ -56,7 +56,7 @@
     const r=dialog.getBoundingClientRect();
     if(e.target===dialog && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))close();
   });
-  dialog.addEventListener('close',()=>{document.documentElement.classList.remove('edition-modal-open');origin?.focus({preventScroll:true});});
+  dialog.addEventListener('close',()=>{document.documentElement.classList.remove('edition-modal-open');const target=origin?.getClientRects().length?origin:document.querySelector('.menu-toggle,.menu_toggle');target?.focus({preventScroll:true});});
   entries.forEach(a=>a.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     e.preventDefault();origin=a;

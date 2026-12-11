@@ -6,7 +6,7 @@ function closeMenu(){header.classList.remove('menu-open');menu.setAttribute('ari
 menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));header.classList.toggle('menu-open',open);menu.querySelector('b').textContent=open?'收起菜单':'展开菜单'});
 document.querySelectorAll('#navigation a').forEach(link=>link.addEventListener('click',closeMenu));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-const navigation=[...document.querySelectorAll('#navigation a')];
+const navigation=[...document.querySelectorAll('#navigation a[href^="#"]')];
 const observed=navigation.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){navigation.forEach(a=>{const active=a.hash==='#'+entry.target.id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}}},{rootMargin:'-15% 0px -60% 0px',threshold:0});observed.forEach(el=>observer.observe(el))}
 const mobile=window.matchMedia('(max-width:760px)');
