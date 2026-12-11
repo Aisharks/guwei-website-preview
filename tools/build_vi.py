@@ -79,15 +79,14 @@ def tr(text):
 
 def add_resources(soup,prefix):
     for el in soup.select('[data-vietnam-resource],.edition-entry,.edition-dialog,.edition-nav'):el.decompose()
-    link=soup.new_tag('link',rel='stylesheet',href=prefix+'vietnam.css?v=2');link['data-vietnam-resource']='';soup.head.append(link)
+    link=soup.new_tag('link',rel='stylesheet',href=prefix+'vietnam.css?v=3');link['data-vietnam-resource']='';soup.head.append(link)
     script=soup.new_tag('script',src=prefix+'vietnam.js?v=2',defer='');script['data-vietnam-resource']='';soup.head.append(script)
 
 def add_entry(soup,slug,lang):
     nav=soup.select_one('#navigation')
     if not nav:return # Compatibility redirect page, no navigation surface.
     a=soup.new_tag('a',href=('vi/' if lang=='zh' else '../vi/')+slug,attrs={'class':'edition-nav','data-vietnam-entry':'','aria-haspopup':'dialog'})
-    a.append('越南专区 ' if lang=='zh' else 'Vietnam Edition ')
-    arrow=soup.new_tag('span',attrs={'aria-hidden':'true'});arrow.string='↗';a.append(arrow)
+    a.string='越南专区' if lang=='zh' else 'Vietnam Edition'
     contacts=[el for el in nav.select('a[href]') if el.get_text(strip=True) in ['联系我们','联系固威','Contact']]
     if contacts:contacts[-1].insert_after(a)
     else:nav.append(a)
@@ -126,8 +125,7 @@ for source in files:
     add_resources(soup,'../')
     if nav:
         back=soup.new_tag('a',href='../'+source.name,lang='zh-CN',attrs={'class':'edition-nav','data-edition-return':'','title':'Quay lại bản tiếng Trung'})
-        back.append('返回中文 ')
-        arrow=soup.new_tag('span',attrs={'aria-hidden':'true'});arrow.string='↗';back.append(arrow)
+        back.string='返回中文'
         contacts=[el for el in nav.select('a[href]') if el.get_text(strip=True)=='Liên hệ']
         if contacts:contacts[-1].insert_after(back)
         else:nav.append(back)

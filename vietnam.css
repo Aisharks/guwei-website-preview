@@ -1,9 +1,4 @@
 @import url("vi-typography.css?v=1");
-header #navigation .edition-nav{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border:1px solid currentColor;border-radius:5px;white-space:nowrap;font-weight:700;line-height:1.5;align-self:center}
-header #navigation .edition-nav::after{display:none}
-header #navigation .edition-nav:hover{background:#18845120;text-decoration:none}
-header #navigation .edition-nav:focus-visible{outline:2px solid #26a26a;outline-offset:4px}
-@media(max-width:760px){header #navigation .edition-nav{align-self:flex-start;margin-top:10px;padding:10px 14px}}
 .edition-entry{display:flex;align-items:center;gap:18px;margin-left:auto;flex-shrink:0}
 .edition-entry>a{display:block;text-decoration:none;line-height:1.5;color:inherit;transition:color .2s}
 .edition-entry>a:hover{color:#64c997}
