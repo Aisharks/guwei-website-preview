@@ -94,6 +94,9 @@ def add_entry(soup,slug,lang):
 files=sorted((ROOT/'en').glob('*.html'))
 (ROOT/'vi').mkdir(exist_ok=True)
 for source in files:
+    # Vietnam's home is authored directly, independently of en/index.html.
+    if source.name == "index.html":
+        continue
     soup=BeautifulSoup(source.read_text(encoding='utf-8'),'html.parser')
     for el in soup.select('[data-vietnam-resource],.edition-entry,.edition-dialog,.edition-nav'):el.decompose()
     for node in list(soup.find_all(string=True)):
