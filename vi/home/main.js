@@ -35,27 +35,30 @@
   window.addEventListener('hashchange', markSection);
   markSection();
 
-  const heading = $('h1');
-  const lead = $('.lead');
-  const cta = $('.hero a.btn');
+  const cover = $('.cover');
+  const caption = $('.plate-head strong');
+  const detail = $('.plate-foot a');
   const slides = [
-    ['water', heading.firstChild.data, $('em',heading).textContent, lead.textContent, cta.hash, $('span',cta).textContent],
-    ['textile','Nước thải dệt nhuộm','và bài toán diện tích','Tại Phật Sơn, bể lắp ghép tận dụng chiều cao để bố trí các công đoạn xử lý trong khuôn viên nhà máy.', 'solution_industrial.html','Xem công trình'],
-    ['workshop','Từ bản vẽ đến','thiết bị thực tế','Cùng Guwei lựa chọn vật liệu, cấu hình thiết bị và kết nối với hệ thống hiện có của nhà máy.', '#partners','Xem cách hợp tác']
+    ['plant-line', caption.textContent, cover.alt],
+    ['water', 'Nhà máy xử lý nước', 'Toàn cảnh nhà máy với các bể lắng tròn', '#process', 'Khám phá quy trình'],
+    ['textile', 'Nước thải dệt nhuộm', 'Cụm bể tại nhà máy dệt nhuộm ở Phật Sơn', 'solution_industrial.html', 'Xem công trình'],
+    ['workshop', 'Sản xuất tại Guwei', 'Sản xuất bồn composite trong xưởng', '#partners', 'Trao đổi hợp tác']
   ];
   let slide = 0;
   function changeSlide(step) {
     slide = (slide + step + slides.length) % slides.length;
-    const [image,title,accent,text,url,action] = slides[slide];
-    $('.hero source').srcset = 'home/' + image + '-sm.webp';
-    $('.cover').src = 'home/' + image + '.webp';
-    heading.firstChild.data = title;
-    $('em',heading).textContent = accent;
-    lead.textContent = text;
-    cta.href = url;
-    $('span',cta).textContent = action;
+    const [image,title,description,url,action] = slides[slide];
+    cover.classList.toggle('diagram', slide === 0);
+    cover.src = 'home/' + image + (slide ? '-sm' : '') + '.webp';
+    cover.alt = description;
+    caption.textContent = title;
     $('#current').textContent = '0' + (slide+1);
-    $('.progress i').style.width = ((slide+1)/slides.length*100) + '%';
+    $('.flow-labels').hidden = slide !== 0;
+    detail.hidden = slide === 0;
+    if (url) {
+      detail.href = url;
+      detail.textContent = action + ' ↗';
+    }
   }
   $('.prev').onclick = () => changeSlide(-1);
   $('.next').onclick = () => changeSlide(1);

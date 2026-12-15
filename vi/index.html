@@ -11,8 +11,8 @@
   <link rel="alternate" hreflang="zh-CN" href="https://aisharks.github.io/guwei-website-preview/index.html">
   <link rel="alternate" hreflang="en" href="https://aisharks.github.io/guwei-website-preview/en/index.html">
   <link rel="alternate" hreflang="vi" href="https://aisharks.github.io/guwei-website-preview/vi/index.html">
-  <link rel="stylesheet" href="home/main.css">
-  <script defer src="home/main.js"></script>
+  <link rel="stylesheet" href="home/main.css?v=diagram1">
+  <script defer src="home/main.js?v=diagram1"></script>
 </head>
 <body id="home">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -44,22 +44,31 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero" aria-label="Guwei và các lĩnh vực hoạt động" aria-roledescription="Trình chiếu">
-    <picture><source media="(max-width: 750px)" srcset="home/water-sm.webp"><img class="cover" src="home/water.webp" alt="" fetchpriority="high"></picture>
+  <section class="hero" aria-label="Guwei Environmental">
     <div class="wrap hero-inner">
-      <div class="intro" aria-live="polite">
+      <div class="intro">
         <p class="kicker">Guwei Environmental · Việt Nam</p>
         <h1>Giải pháp xử lý nước<br><em>cho công nghiệp</em></h1>
-        <p class="lead">Guwei thiết kế và sản xuất thiết bị xử lý nước, dành cho các nhà máy và nhà thầu tại Việt Nam.</p>
+        <p class="lead">Guwei thiết kế và sản xuất thiết bị xử lý nước cho các nhà máy và nhà thầu tại Việt Nam.</p>
         <div class="actions">
-          <a class="btn" href="#solutions"><span>Xem dự án</span> <svg><use href="#arrow"/></svg></a>
-          <button class="btn outline" data-inquiry="Tư vấn dự án">Tư vấn dự án</button>
+          <button class="btn" data-inquiry="Tư vấn dự án">Tư vấn dự án <svg><use href="#arrow"/></svg></button>
+          <a class="btn outline" href="#solutions">Xem dự án</a>
         </div>
       </div>
-      <div class="slide-controls">
-        <button class="prev" aria-label="Ảnh trước"><svg><use href="#arrow"/></svg></button>
-        <button class="next" aria-label="Ảnh tiếp theo"><svg><use href="#arrow"/></svg></button>
-        <span id="current">01</span><div class="progress"><i></i></div><span>03</span>
+      <div class="plate" role="region" aria-roledescription="Trình chiếu" aria-label="Sơ đồ và ảnh công trình">
+        <div class="plate-head">
+          <strong aria-live="polite">Sơ đồ xử lý nước</strong>
+          <div class="slide-controls">
+            <span><span id="current">01</span> / 04</span>
+            <button class="prev" aria-label="Ảnh trước"><svg><use href="#arrow"/></svg></button>
+            <button class="next" aria-label="Ảnh tiếp theo"><svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <img class="cover diagram" src="home/plant-line.webp" alt="Minh họa đường nước qua hệ thống bồn và thiết bị lọc" fetchpriority="high">
+        <div class="plate-foot">
+          <div class="flow-labels">Nước đầu vào <svg><use href="#arrow"/></svg> Xử lý <svg><use href="#arrow"/></svg> Nước đầu ra</div>
+          <a class="link" hidden></a>
+        </div>
       </div>
     </div>
   </section>
