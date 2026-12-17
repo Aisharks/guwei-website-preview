@@ -5,7 +5,8 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 VI = Path(__file__).resolve().parents[1] / 'vi'
-VERSION = 'detail1'
+STYLE_VERSION = 'detail2'
+SCRIPT_VERSION = 'detail1'
 # The cover is decorative. Project-specific photos come from the existing case gallery.
 COVERS = {
     'about':'workshop', 'contact':'water', 'qualifications':'assembly',
@@ -184,8 +185,8 @@ def style(source, home):
         if item.name=='dialog': item['class']=['vn-dialog','vn-ui']
         old_footer.insert_before(item)
     old_footer.decompose()
-    s.head.append(s.new_tag('link',rel='stylesheet',href='home/inside.css?v='+VERSION))
-    s.body.append(s.new_tag('script',src='home/main.js?v='+VERSION))
+    s.head.append(s.new_tag('link',rel='stylesheet',href='home/inside.css?v='+STYLE_VERSION))
+    s.body.append(s.new_tag('script',src='home/main.js?v='+SCRIPT_VERSION))
     source.write_text(str(s),encoding='utf8')
 
 def build():

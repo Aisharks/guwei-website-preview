@@ -114,6 +114,14 @@
   .zalo{position:fixed;right:22px;bottom:26px;border:3px solid white;width:56px;height:56px;border-radius:50%;background:#086bff;box-shadow:0 4px 22px #0c392736;display:grid;place-items:center;z-index:35}
   .zalo span{background:#fff;border-radius:50%;color:#096aff;font:bold 15px/34px Arial;width:40px;letter-spacing:-.6px}
   .zalo span::before{content:"";position:absolute;left:10px;bottom:8px;border:5px solid transparent;border-bottom-color:white;transform:rotate(-24deg)}
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+    button.zalo{transition:translate .22s ease-out,scale .22s ease-out,box-shadow .22s ease-out}
+    button.zalo:hover{
+      translate:0 -2px;
+      scale:1.09;
+      box-shadow:0 7px 22px #086bff52,0 0 0 5px #086bff1f;
+    }
+  }
 
   footer.vn-foot{display:block;padding:0;color:var(--ink);background:#fff;border:0}
   footer.vn-foot .wrap{display:flex;align-items:center}
