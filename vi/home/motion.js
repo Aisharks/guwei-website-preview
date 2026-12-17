@@ -7,44 +7,73 @@
     '#products .row', '.catalog', '.delivery', '.faq', '#contact .row'
   ].join(','));
 
-  function show(row, animate) {
-    observer.unobserve(row);
-    row.classList.remove('await-row');
-    if (!animate || reduced.matches || row.matches(':focus-within')) return;
-    row.classList.add('enter-row');
+  // Re-arm only after the entire row leaves the viewport. The inset for
+  // entering is larger than the 18px rise, so the motion cannot retrigger itself.
+  const enter = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting || reduced.matches || !target.classList.contains('await-row')) continue;
+      target.classList.remove('await-row');
+      if (!target.matches(':focus-within')) target.classList.add('enter-row');
+    }
+  }, {rootMargin:'-48px 0px -28px 0px'});
+  const exit = new IntersectionObserver(entries => {
+    for (const {target, intersectionRatio} of entries) {
+      if (intersectionRatio > 0 || reduced.matches) continue;
+      target.classList.remove('enter-row');
+      target.classList.add('await-row');
+    }
+  }, {threshold:[0, 0.001]});
+
+  const hero = document.querySelector('.hero');
+  const photo = hero.querySelector('.aerial');
+  let away = false;
+  function checkTop() {
+    // Keep small trackpad movements and mobile bounce from restarting the intro.
+    if (scrollY > 110) {
+      away = true;
+    } else if (away && scrollY <= 32) {
+      away = false;
+      // A fast round trip can interrupt the previous zoom. Start from its
+      // current crop and restart both tracks together, even within 4.8 seconds.
+      const crop = getComputedStyle(photo).transform;
+      hero.classList.remove('opening', 'returning');
+      void photo.offsetWidth;
+      photo.style.setProperty('--start-crop', crop);
+      hero.classList.add('returning');
+    }
   }
 
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      // Skip the entrance when a deep link or fast scroll lands inside a row.
-      show(entry.target, entry.boundingClientRect.top > 0);
-    }
-  }, {rootMargin:'0px 0px -6% 0px'});
-
-  if (!reduced.matches) {
+  function syncMotion() {
+    enter.disconnect();
+    exit.disconnect();
+    window.removeEventListener('scroll', checkTop);
+    away = false;
     for (const row of rows) {
-      if (row.getBoundingClientRect().top < innerHeight) continue;
-      observer.observe(row);
-      row.classList.add('await-row');
+      row.classList.remove('await-row', 'enter-row');
+      if (reduced.matches) continue;
+      const rect = row.getBoundingClientRect();
+      if (rect.top >= innerHeight || rect.bottom <= 0) row.classList.add('await-row');
+      enter.observe(row);
+      exit.observe(row);
     }
+    if (reduced.matches) {
+      hero.classList.remove('opening', 'returning');
+      return;
+    }
+    checkTop();
+    window.addEventListener('scroll', checkTop, {passive:true});
   }
+  syncMotion();
+  reduced.addEventListener('change', syncMotion);
 
   function finishRow(event) {
-    const row = event.target.closest('.await-row,.enter-row');
-    if (!row) return;
-    show(row, false);
-    row.classList.remove('enter-row');
+    event.target.closest('.await-row,.enter-row')?.classList.remove('await-row','enter-row');
   }
   document.addEventListener('focusin', finishRow);
   document.addEventListener('pointerdown', finishRow);
   document.addEventListener('animationend', event => {
     if (event.animationName === 'rise') event.target.classList.remove('enter-row');
-  });
-  reduced.addEventListener('change', () => {
-    if (!reduced.matches) return;
-    observer.disconnect();
-    rows.forEach(row => row.classList.remove('await-row', 'enter-row'));
+    if (event.animationName === 'return-photo') hero.classList.remove('returning');
   });
 
   // User-driven changes fade in place, so adjacent text and photos stay aligned.

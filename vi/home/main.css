@@ -301,10 +301,16 @@ form>a{font-size:14px;color:var(--green)}
 @media screen and (prefers-reduced-motion:no-preference){
   /* Keep the full-screen crop fixed while the photograph settles. */
   .hero > picture{position:absolute;inset:0;overflow:hidden;z-index:-2}
-  .aerial{z-index:0;animation:approach 4.8s cubic-bezier(.18,.5,.4,1) both}
+  .aerial{z-index:0}
+  .opening .aerial{animation:approach 4.8s cubic-bezier(.18,.5,.4,1) both}
   @keyframes approach{from{transform:scale(1.075)}to{transform:scale(1)}}
   @keyframes rise{from{opacity:0;transform:translateY(18px)}}
-  .hero-inner,.enter-row{animation:rise .56s cubic-bezier(.22,.7,.25,1)}
+  .opening .hero-inner,.enter-row{animation:rise .56s cubic-bezier(.22,.7,.25,1)}
+  /* Already visible on the way up: ease back in without a blank flash. */
+  .returning .hero-inner{animation:return-copy .56s cubic-bezier(.22,.7,.25,1)}
+  .returning .aerial{animation:return-photo 4.8s ease-in-out}
+  @keyframes return-copy{from{opacity:.45;transform:translateY(18px)}}
+  @keyframes return-photo{from{transform:var(--start-crop,none)}35%{transform:scale(1.065)}to{transform:scale(1)}}
   .await-row:not(:focus-within){opacity:0}
   .faq details[open] p{animation:answer .26s ease-out}
   @keyframes answer{from{opacity:0}}
