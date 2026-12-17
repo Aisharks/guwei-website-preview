@@ -1,75 +1,73 @@
-// Homepage only. Content stays visible if observation or animation is unavailable.
+// Each row is a single animation target, independent of child heights and scroll speed.
 (() => {
-  if (!window.IntersectionObserver || !Element.prototype.animate) return;
+  if (!window.IntersectionObserver) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const narrow = matchMedia('(max-width: 800px)');
-  const active = new Map();
+  const rows = document.querySelectorAll([
+    '#about', '.finder', '#solutions', '.projects', '.process-heading', '.stage',
+    '#products .row', '.catalog', '.delivery', '.faq', '#contact .row'
+  ].join(','));
 
-  function reveal(el, x, y, delay, duration, opacity = 0) {
-    if (reduced.matches || el.matches(':focus-within')) return;
-    active.get(el)?.cancel();
-    const animation = el.animate([
-      {opacity, transform:'translate(' + x + 'px,' + y + 'px)'},
-      {opacity:1, transform:'translate(0,0)'}
-    ], {duration, delay, easing:'cubic-bezier(.2,.72,.2,1)', fill:'backwards'});
-    active.set(el, animation);
-    animation.onfinish = animation.oncancel = () => {
-      if (active.get(el) === animation) active.delete(el);
-    };
+  function show(row, animate) {
+    observer.unobserve(row);
+    row.classList.remove('await-row');
+    if (!animate || reduced.matches || row.matches(':focus-within')) return;
+    row.classList.add('enter-row');
   }
 
-  // Stagger only siblings entering together, so a single phone card never waits.
   const observer = new IntersectionObserver(entries => {
-    const groups = new Map();
-    for (const {target, isIntersecting, boundingClientRect} of entries) {
-      if (!isIntersecting) continue;
-      observer.unobserve(target);
-      if (boundingClientRect.top < 0) continue;
-      const parent = target.parentElement;
-      const count = groups.get(parent) || 0;
-      groups.set(parent, count + 1);
-      const side = !narrow.matches && parent.matches('.pair, .finder, #contact .row');
-      const x = side ? (target === parent.firstElementChild ? -32 : 32) : 0;
-      reveal(target, x, side ? 0 : narrow.matches ? 18 : 28,
-        Math.min(count, 3) * 95, side ? 650 : 550);
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      // Skip the entrance when a deep link or fast scroll lands inside a row.
+      show(entry.target, entry.boundingClientRect.top > 0);
     }
-  }, {rootMargin:'0px 0px 2px 0px'});
+  }, {rootMargin:'0px 0px -6% 0px'});
 
-  const panels = document.querySelectorAll([
-    '#about > *', '.finder > *', '#solutions', '.projects article', '#services .note',
-    '#process .kicker', '#process h2', '.steps button', '.stage > *',
-    '#products .row', '.catalog > a', '.delivery > *',
-    '.faq > :first-child', '.faq details', '#contact .row > *'
-  ].join(','));
-  if (!reduced.matches) panels.forEach(panel => observer.observe(panel));
+  if (!reduced.matches) {
+    for (const row of rows) {
+      if (row.getBoundingClientRect().top < innerHeight) continue;
+      observer.observe(row);
+      row.classList.add('await-row');
+    }
+  }
+
+  function finishRow(event) {
+    const row = event.target.closest('.await-row,.enter-row');
+    if (!row) return;
+    show(row, false);
+    row.classList.remove('enter-row');
+  }
+  document.addEventListener('focusin', finishRow);
+  document.addEventListener('pointerdown', finishRow);
+  document.addEventListener('animationend', event => {
+    if (event.animationName === 'rise') event.target.classList.remove('enter-row');
+  });
   reduced.addEventListener('change', () => {
     if (!reduced.matches) return;
     observer.disconnect();
-    active.forEach(animation => animation.cancel());
+    rows.forEach(row => row.classList.remove('await-row', 'enter-row'));
   });
-  // Tab or click through an entering panel without waiting for its animation.
-  function finishPanel(event) {
-    for (const [el, animation] of active) {
-      if (el.contains(event.target)) animation.finish();
-    }
-  }
-  document.addEventListener('focusin', finishPanel);
-  document.addEventListener('pointerdown', finishPanel);
 
-  // Animate the replacement only after the selected photo is available.
-  document.querySelectorAll('.cover, .stage img, .delivery img').forEach(image => {
+  // User-driven changes fade in place, so adjacent text and photos stay aligned.
+  function refresh(panel) {
+    if (reduced.matches || !panel.animate || panel.closest('.enter-row')) return;
+    panel.getAnimations().filter(a => a.id === 'content-change').forEach(a => a.cancel());
+    panel.animate([{opacity: .55}, {opacity: 1}], {
+      id:'content-change', duration:260, easing:'ease-out'
+    });
+  }
+  document.querySelectorAll('.cover, .delivery img').forEach(image => {
     let previous = image.getAttribute('src');
     image.addEventListener('load', () => {
       const src = image.getAttribute('src');
       if (previous === src) return;
       previous = src;
-      reveal(image, 0, 6, 0, 380, .55);
+      refresh(image);
     });
   });
   document.querySelector('#sector').addEventListener('change', () => {
-    reveal(document.querySelector('.finder [aria-live]'), 0, 8, 0, 320, .4);
+    refresh(document.querySelector('.finder [aria-live]'));
   });
-  document.querySelectorAll('.steps button').forEach(button => {
-    button.addEventListener('click', () => reveal(document.querySelector('.stage > div'), 0, 10, 0, 340, .35));
+  document.querySelector('.steps').addEventListener('click', event => {
+    if (event.target.closest('button')) refresh(document.querySelector('.stage'));
   });
 })();

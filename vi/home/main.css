@@ -127,7 +127,12 @@ h3{font-size:clamp(20px,1.55vw,24px);letter-spacing:-.03em;line-height:1.35}
 .finder p{font-size:15px;color:var(--muted);margin:6px 0 10px;min-height:3.3em}
 .projects article{background:white;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .frame{overflow:hidden;aspect-ratio:1.64}
+/* Match the visible photo edges across cards with different built-in margins. */
 .frame img{width:100%;height:100%;transition:transform .5s}
+.frame img[src$="/industrial.webp"]{scale:1.1}
+.frame img[src$="/module.webp"]{scale:1.37}
+.frame img[src$="/filter.webp"]{scale:1.06}
+.frame img[src$="/control.webp"]{scale:1.18}
 a:hover .frame img{transform:scale(1.045)}
 .info{padding:24px}
 .info small,.stage small{font-size:13px;color:var(--muted)}
@@ -293,30 +298,22 @@ form>a{font-size:14px;color:var(--green)}
   .hotline svg{display:none}
   .btn{padding:0 11px;font-size:13px}
 }
-@media(prefers-reduced-motion:no-preference){
+@media screen and (prefers-reduced-motion:no-preference){
   /* Keep the full-screen crop fixed while the photograph settles. */
   .hero > picture{position:absolute;inset:0;overflow:hidden;z-index:-2}
   .aerial{z-index:0;animation:approach 4.8s cubic-bezier(.18,.5,.4,1) both}
   @keyframes approach{from{transform:scale(1.075)}to{transform:scale(1)}}
-  @keyframes rise{from{opacity:0;transform:translateY(24px)}}
-  @keyframes enter-side{from{opacity:0;transform:translateX(28px)}}
-  @keyframes point-down{50%{transform:translateY(5px) rotate(90deg)}}
-  .intro > *,.project-stats{animation:rise .65s cubic-bezier(.2,.72,.2,1) backwards}
-  .intro h1{animation-delay:70ms}
-  .intro .lead{animation-delay:150ms}
-  .intro .actions{animation-delay:220ms}
-  .intro .expertise{animation-delay:290ms}
-  .project-stats{animation-delay:170ms}
-  .discover svg{animation:point-down 1.5s ease-in-out 3}
-  .hero :focus-within{animation:none}
-  .faq details[open] p{animation:rise .32s ease-out}
-  @media(min-width:801px){.project-stats{animation-name:enter-side}}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+  .hero-inner,.enter-row{animation:rise .56s cubic-bezier(.22,.7,.25,1)}
+  .await-row:not(:focus-within){opacity:0}
+  .faq details[open] p{animation:answer .26s ease-out}
+  @keyframes answer{from{opacity:0}}
   @media(hover:hover){
-    .projects article,.catalog > a,.hero .btn,.link svg,.project-stats a svg:last-child{
+    .projects article,.hero .btn,.link svg,.project-stats a svg:last-child{
       transition:translate .28s ease,box-shadow .28s ease,color .2s,background .2s
     }
-    .projects article:hover{translate:0 -6px;box-shadow:0 14px 32px #073b3914}
-    .catalog > a:hover,.hero .btn:hover{translate:0 -4px}
+    .projects article:hover{box-shadow:0 14px 32px #073b3914}
+    .hero .btn:hover{translate:0 -2px}
     .link:hover svg,.project-stats a:hover svg:last-child{translate:3px -3px}
   }
   .steps button[aria-pressed=true]::after{content:'';position:absolute;top:-1px;left:0;height:1px;width:100%;background:linear-gradient(90deg,transparent,var(--mint),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:flow 2.6s linear infinite}
