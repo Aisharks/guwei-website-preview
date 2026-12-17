@@ -21,8 +21,10 @@
   const links = [...nav.querySelectorAll('a[href^="#"]')];
   const destinations = links.map(link => $(link.hash));
   const back = $('[data-edition-return]');
+  const header = $('header');
   function markSection() {
-    const marker = window.innerHeight * .35;
+    header.classList.toggle('solid', window.scrollY > 34);
+    const marker = Math.min(window.innerHeight * .35, 300);
     let index = destinations.findLastIndex(el => el.getBoundingClientRect().top <= marker);
     if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3) index = links.length - 1;
     links.forEach((link,i) => {
@@ -42,7 +44,7 @@
     ['plant-line', caption.textContent, cover.alt],
     ['water', 'Nhà máy xử lý nước', 'Toàn cảnh nhà máy với các bể lắng tròn', '#process', 'Khám phá quy trình'],
     ['textile', 'Nước thải dệt nhuộm', 'Cụm bể tại nhà máy dệt nhuộm ở Phật Sơn', 'solution_industrial.html', 'Xem công trình'],
-    ['workshop', 'Sản xuất tại Guwei', 'Sản xuất bồn composite trong xưởng', '#partners', 'Trao đổi hợp tác']
+    ['workshop', 'Sản xuất tại Guwei', 'Sản xuất bồn composite trong xưởng', 'about.html', 'Tìm hiểu về Guwei']
   ];
   let slide = 0;
   function changeSlide(step) {
