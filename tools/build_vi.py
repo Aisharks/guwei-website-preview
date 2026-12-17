@@ -147,4 +147,6 @@ for lang,folder in [('zh',ROOT),('en',ROOT/'en')]:
 # Reuse the existing Latin-script sizing rules before Vietnamese refinements.
 css=(ROOT/'bilingual.css').read_text(encoding='utf-8').replace('[lang=en]','[lang=vi]')
 (ROOT/'vi-typography.css').write_text(css,encoding='utf-8')
+from style_vi import build as style_details
+style_details()
 print(json.dumps({'vietnamese_pages':len(files),'unmapped':sorted(missing)},ensure_ascii=False))
